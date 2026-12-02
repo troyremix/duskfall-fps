@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.jpg binary
+src/style.css -text
+/暮钟城.html -text

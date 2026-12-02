@@ -1,0 +1,7 @@
+/archive/
+/assets/*
+!/assets/packed/
+/qa-result.json
+/jump-test-result.json
+/look-test-result.json
+/火枪与敌人音效预览.wav

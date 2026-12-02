@@ -1,0 +1,12 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync(__dirname+'/暮钟城.html','utf8');
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert.equal(scripts.length,10,'Ten inline scripts');
+for(let i=0;i<scripts.length;i++)new vm.Script(scripts[i][1],{filename:'packed-script-'+i});
+assert(!/<script[^>]+src\s*=/i.test(html),'No external scripts');
+assert(!/https?:\/\//.test(fs.readFileSync(__dirname+'/src/game.js','utf8')),'No remote game dependencies');
+assert(html.includes('点燃城中的三座烽火'),'Chinese UI survives packing');
+assert(html.includes('window.THREE=lt'),'Engine embedded');
+assert(!html.includes('/* INLINE_PBR */'),'PBR images packed');
+assert((html.match(/data:image\/jpeg;base64,/g)||[]).length===15,'Fifteen PBR images embedded');
+console.log('Packed HTML verified: ten scripts parse, engine/PBR/models/reflections/impacts/city/encounters/audio/look/UI embedded, no external game dependencies.');

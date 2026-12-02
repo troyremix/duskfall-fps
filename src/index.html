@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>暮钟城 · DUSKFALL</title><style>/* INLINE_STYLE */</style></head>
+<body>
+<canvas id="view" tabindex="0" aria-label="暮钟城三维游戏画面"></canvas>
+<div id="grain"></div><div id="vignette"></div><div id="damage"></div><div id="flash"></div>
+<div id="hud" class="hidden">
+ <header><div class="crest">♜</div><div><span class="eyebrow">THE LAST WATCH</span><h2>暮钟城</h2></div><div class="chapter">第一章 <i></i> 灰烬之门</div></header>
+ <div id="compass"><span>W</span><i></i><i></i><b>N</b><i></i><i></i><span>E</span><em id="bearing">000</em></div>
+ <aside id="objectives"><span class="eyebrow">守夜人的誓言</span><p id="task">点燃城中的三座烽火</p><div id="seals"><span>Ⅰ</span><span>Ⅱ</span><span>Ⅲ</span></div><small id="remaining">循着金色菱标前进</small></aside>
+ <div id="location"><span id="areaName">暮钟庭院</span><i></i><small>THE CITY REMEMBERS</small></div>
+ <div id="mapframe"><span>暮钟城 · 街区图</span><canvas id="minimap" width="150" height="190" aria-label="城内路线和当前位置"></canvas></div>
+ <div id="reticle"><i></i><i></i><i></i><i></i></div><div id="hurtBearing"></div><div id="hitmark">×</div><div id="hittext"></div>
+ <div id="markers"></div><div id="prompt"></div><div id="notice"></div>
+ <div id="encounterPanel" class="hidden"><span id="encounterName"></span><small id="encounterCount"></small></div>
+ <div id="bossPanel" class="hidden"><small id="bossPhase">海门守将</small><b>暮钟执刑官</b><div><i id="bossHealth"></i></div></div>
+ <footer><div id="vital"><span class="eyebrow">生命</span><div class="healthline"><i id="healthfill"></i></div><b id="health">100</b></div><div id="weaponInfo"><small>守誓者 · 燧发火枪</small><div><strong id="ammo">01</strong><span>/</span><b>∞</b></div><label id="weaponState">已上膛</label><div id="reloadbar"><i></i></div></div></footer>
+ <div id="controls">W A S D 移动 <span>·</span> 右键 精瞄 <span>·</span> 左键 开火 <span>·</span> R 装填 <span>·</span> E 点火 <span>·</span> Shift 疾行</div>
+ <div id="lockHint" class="hidden">点击画面继续捕获鼠标 · Esc 暂停</div>
+</div>
+<section id="menu">
+ <div class="menu-top"><span>一段关于灰烬、火药与誓言的短篇</span><span>异敌与烽火 / 08.1 · 跳跃修复</span></div>
+ <div class="titleblock"><div class="ornament">✦</div><p class="kicker">THE LAST WATCH</p><h1>暮钟城</h1><p class="english">D U S K F A L L</p><div class="rule"></div><p class="intro">暮钟已响，城门无人应答。<br>带上最后一支火枪，让三座烽火再次燃起。</p><button id="start">进入暮钟城 <span>↗</span></button><button id="practice" class="secondary">先去靶场试枪</button><div class="menu-controls">耳机体验更佳 <i>·</i> 键鼠操作 <i>·</i> 约 5–7 分钟</div></div>
+ <div class="menu-bottom"><span>石墙尚暖，长夜将至。</span><button id="settingsOpen">操作与设置</button></div>
+</section>
+<section id="pause" class="panel hidden"><span class="eyebrow">THE LAST WATCH</span><h2>让火药歇一歇</h2><p>你的旅途停在此刻。</p><button id="resume">继续守夜</button><button id="restart" class="secondary">重新开始</button><button id="pauseSettings" class="secondary">操作与设置</button></section>
+<section id="ending" class="panel hidden"><span class="eyebrow" id="endKicker">THE DAWN WILL COME</span><h2 id="endTitle">长夜中，仍有火光</h2><p id="endCopy">三座烽火已亮起。海门之外，晨曦终将到来。</p><div id="summary"></div><button id="again">再走一次</button><button id="backTitle" class="secondary">返回标题</button></section>
+<section id="settings" class="panel hidden"><span class="eyebrow">FIELD MANUAL</span><h2>守夜人手册</h2><div class="setting"><label for="sens">鼠标灵敏度</label><input id="sens" type="range" min="0.3" max="2" step="0.1" value="1"></div><div class="setting"><label for="volume">音量</label><input id="volume" type="range" min="0" max="1" step="0.05" value="0.6"></div><div class="setting"><label for="quality">画面</label><select id="quality"><option value="high">高 · 阴影与倒影</option><option value="low">流畅 · 降低开销</option></select></div><p class="manual">WASD 移动 · Shift 疾行 · 空格 跳跃<br>右键按住精瞄 / Q 切换精瞄 · 左键开火<br>R 装填 · E 按住点燃烽火 · Esc 暂停<br><br>精瞄时弹丸准确落在机械准星上。<br>普通敌人可爆头击倒；首领需要多次命中。<br>盾卫：瞄头、打腿或绕侧；盾牌两枪可破。<br>祭司：蓄火后发射火球，可横移或借墙躲避。<br>执刑官：退出红色扇形，半血后挥斧更快。<br>每区肃清敌人后，才能点燃该区烽火。<br>散落的药瓶可以恢复生命。<br>木箱、木桶和柜台陶罐可以射碎。</p><button id="settingsClose">记住了</button></section>
+<div id="loading"><span>♜</span><p>正在铸造一座城</p><small id="loadtext">石墙 · 红瓦 · 火药</small></div><pre id="fatal" class="hidden"></pre>
+<!-- Three.js r180 | MIT License | Copyright 2010-2025 three.js authors | See THREE-LICENSE.txt in the source folder. -->
+<script>/* INLINE_three.bundle */</script><script>/* INLINE_art */</script><script>/* INLINE_models */</script><script>/* INLINE_life */</script><script>/* INLINE_impact */</script><script>/* INLINE_city */</script><script>/* INLINE_encounters */</script><script>/* INLINE_audio */</script><script>/* INLINE_look */</script><script>/* INLINE_game */</script>
+</body></html>
